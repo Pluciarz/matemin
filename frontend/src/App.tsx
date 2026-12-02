@@ -1,5 +1,6 @@
 import './App.css'
 import { useMemo, useState } from 'react'
+import { DodajZadanieForm } from './components/DodajZadanieForm'
 import { mockDzialy, mockZadania } from './mockData'
 import type { Dzial } from './types'
 
@@ -307,6 +308,8 @@ function App() {
             )}
           </section>
         </div>
+      ) : aktywnaZakladka === 'Dodaj zadanie' ? (
+        <DodajZadanieForm dzialy={mockDzialy} />
       ) : (
         <section className="app-content">
           <p>Widok {aktywnaZakladka} — w trakcie implementacji</p>
