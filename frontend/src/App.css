@@ -595,3 +595,200 @@
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   Formularz „Dodaj zadanie”
+   ========================================================================== */
+
+.dodaj-zadanie-sekcja {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.dodaj-zadanie-karta {
+  background-color: var(--tlo-karty);
+  border: 1px solid var(--obramowanie);
+  border-radius: var(--promien-lg);
+  padding: 1.75rem 2rem;
+  box-shadow: var(--cien-sm);
+}
+
+.dodaj-zadanie-naglowek {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--obramowanie);
+}
+
+.dodaj-zadanie-naglowek h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  color: var(--kolor-glowny);
+}
+
+.dodaj-zadanie-opis {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--tekst-drugorzedny);
+}
+
+.moderacja-info {
+  background-color: var(--kolor-glowny-jasny);
+  border: 1px solid var(--kolor-akcent-subtelny);
+  color: var(--kolor-glowny);
+  border-radius: var(--promien-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.moderacja-info code {
+  font-weight: 700;
+  background-color: rgba(30, 58, 138, 0.1);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
+.dodaj-zadanie-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-grupa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label {
+  font-size: 0.925rem;
+  font-weight: 600;
+  color: var(--tekst-glowny);
+}
+
+.form-wymagane {
+  color: #dc2626;
+}
+
+.form-textarea,
+.form-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--tekst-glowny);
+  background-color: #f9fafb;
+  border: 1.5px solid var(--obramowanie);
+  border-radius: var(--promien-md);
+  transition: var(--przejscie);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.55;
+}
+
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--kolor-akcent);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.form-pole-blad {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.form-pomoc {
+  font-size: 0.825rem;
+  color: var(--tekst-wyciszony);
+}
+
+.form-blad-komunikat {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.form-akcje {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+}
+
+.btn-wyslij-zadanie {
+  padding: 0.75rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--kolor-glowny);
+  border: none;
+  border-radius: var(--promien-md);
+  cursor: pointer;
+  transition: var(--przejscie);
+}
+
+.btn-wyslij-zadanie:hover {
+  background-color: var(--kolor-glowny-hover);
+}
+
+.btn-wyslij-zadanie:focus-visible {
+  outline: 2px solid var(--kolor-akcent);
+  outline-offset: 2px;
+}
+
+.sukces-komunikat {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--status-sukces-tlo);
+  border: 1px solid var(--status-sukces-obramowanie);
+  border-radius: var(--promien-md);
+  color: var(--status-sukces-tekst);
+}
+
+.sukces-naglowek {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.status-oczekujace {
+  background-color: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.sukces-szczegoly {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+}
+
+.sukces-podglad-tresci {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background-color: #ffffff;
+  border: 1px solid var(--status-sukces-obramowanie);
+  border-radius: var(--promien-sm);
+  color: var(--tekst-glowny);
+  font-size: 0.925rem;
+  white-space: pre-line;
+}
+
+@media (max-width: 580px) {
+  .dodaj-zadanie-karta {
+    padding: 1.25rem 1rem;
+  }
+
+  .btn-wyslij-zadanie {
+    width: 100%;
+  }
+}
