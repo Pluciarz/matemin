@@ -1,11 +1,12 @@
 using MateMin.Backend.Models;
-using Xunit;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace MateMin.Tests;
 
+[TestClass]
 public class DomainModelsTests
 {
-    [Fact]
+    [TestMethod]
     public void ObliczSredniaOcene_GdyBrakOcen_ZwracaZero()
     {
         var rozwiazanie = new Rozwiazanie
@@ -16,10 +17,10 @@ public class DomainModelsTests
 
         var srednia = rozwiazanie.ObliczSredniaOcene();
 
-        Assert.Equal(0.0, srednia);
+        Assert.AreEqual(0.0, srednia);
     }
 
-    [Fact]
+    [TestMethod]
     public void ObliczSredniaOcene_GdyDodanoOceny_ZwracaPoprawnaSrednia()
     {
         var rozwiazanie = new Rozwiazanie
@@ -36,10 +37,10 @@ public class DomainModelsTests
 
         var srednia = rozwiazanie.ObliczSredniaOcene();
 
-        Assert.Equal(4.0, srednia, precision: 5);
+        Assert.AreEqual(4.0, srednia, 0.00001);
     }
 
-    [Fact]
+    [TestMethod]
     public void ZatwierdzZadanie_ZmieniaStatusNaZatwierdzone()
     {
         var moderator = new Moderator { Id = 1 };
@@ -51,10 +52,10 @@ public class DomainModelsTests
 
         moderator.ZatwierdzZadanie(zadanie);
 
-        Assert.Equal(StatusZadania.ZATWIERDZONE, zadanie.Status);
+        Assert.AreEqual(StatusZadania.ZATWIERDZONE, zadanie.Status);
     }
 
-    [Fact]
+    [TestMethod]
     public void OdrzucZadanie_ZmieniaStatusNaOdrzucone()
     {
         var moderator = new Moderator { Id = 1 };
@@ -66,10 +67,10 @@ public class DomainModelsTests
 
         moderator.OdrzucZadanie(zadanie);
 
-        Assert.Equal(StatusZadania.ODRZUCONE, zadanie.Status);
+        Assert.AreEqual(StatusZadania.ODRZUCONE, zadanie.Status);
     }
 
-    [Fact]
+    [TestMethod]
     public void ZablokujUzytkownika_UstawiaFlageCzyZablokowanyNaTrue()
     {
         var moderator = new Moderator { Id = 1 };
@@ -81,10 +82,10 @@ public class DomainModelsTests
 
         moderator.ZablokujUzytkownika(uczen);
 
-        Assert.True(uczen.CzyZablokowany);
+        Assert.IsTrue(uczen.CzyZablokowany);
     }
 
-    [Fact]
+    [TestMethod]
     public void DodajPoddzial_UstawiaRodzicaIDodajeDoKolekcjiPoddzialow()
     {
         var dzialGlowny = new Dzial
@@ -102,8 +103,8 @@ public class DomainModelsTests
 
         dzialGlowny.DodajPoddzial(poddzial);
 
-        Assert.Contains(poddzial, dzialGlowny.Poddzialy);
-        Assert.Same(dzialGlowny, poddzial.Rodzic);
-        Assert.Equal(dzialGlowny.Id, poddzial.RodzicId);
+        CollectionAssert.Contains(dzialGlowny.Poddzialy.ToList(), poddzial);
+        Assert.AreSame(dzialGlowny, poddzial.Rodzic);
+        Assert.AreEqual(dzialGlowny.Id, poddzial.RodzicId);
     }
 }
