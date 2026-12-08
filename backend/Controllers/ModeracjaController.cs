@@ -1,12 +1,14 @@
 using MateMin.Backend.Data;
 using MateMin.Backend.Dtos;
 using MateMin.Backend.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace MateMin.Backend.Controllers;
 
 [ApiController]
+[Authorize(Roles = nameof(Moderator))]
 [Route("api/[controller]")]
 public class ModeracjaController : ControllerBase
 {
@@ -81,4 +83,52 @@ public class ModeracjaController : ControllerBase
 
         return Ok();
     }
+
+
+    /// <summary>
+    /// Lista kont uczniów (od najnowszych) wraz z informacją o blokadzie.
+    /// </summary>
+    [HttpGet("uzytkownicy")]
+    public async Task<ActionResult<List<UzytkownikModeracjaDto>>> PobierzUzytkownikow()
+    {
+        var uczniowie = await _db.Uczniowie
+            .AsNoTracking()
+            .OrderByDescending(u => u.DataRejestracji)
+            .ToListAsync();
+
+        var wynik = uczniowie
+            .Select(ZmapujNaDto)
+            .ToList();
+
+        return Ok(wynik);
+    }
+
+    /// <summary>
+    /// Blokuje lub odblokowuje konto ucznia.
+    /// </summary>
+    [HttpPatch("uzytkownicy/{id:int}/blokada")]
+    public async Task<ActionResult<UzytkownikModeracjaDto>> ZmienBlokade(
+        int id,
+        [FromBody] ZmianaBlokadyUzytkownikaDto dto)
+    {
+        var uczen = await _db.Uczniowie.FindAsync(id);
+        if (uczen is null)
+        {
+            return NotFound();
+        }
+
+        uczen.CzyZablokowany = dto.CzyZablokowany;
+        await _db.SaveChangesAsync();
+
+        return Ok(ZmapujNaDto(uczen));
+    }
+
+    private static UzytkownikModeracjaDto ZmapujNaDto(ZalogowanyUczen u) => new()
+    {
+        Id = u.Id,
+        NazwaUzytkownika = u.NazwaUzytkownika,
+        Email = u.Email,
+        DataRejestracji = u.DataRejestracji,
+        CzyZablokowany = u.CzyZablokowany
+    };
 }

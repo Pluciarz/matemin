@@ -82,6 +82,13 @@ dotnet run
 Po uruchomieniu API oraz dokumentacja Swagger UI będą dostępne pod adresem: `http://localhost:5000/swagger`.
 Baza danych SQLite (`matemin.db`) zostanie utworzona automatycznie w katalogu `backend/`.
 
+Trasy `/api/Moderacja` wymagają tokenu dostępu JWT z rolą `Moderator`.
+Ustaw `Jwt__Authority` na adres HTTPS zaufanego wystawcy publikującego metadane OpenID Connect
+i `Jwt__Audience` na identyfikator tego API w polu `aud` tokenu. Wystawca musi umieszczać
+rolę w polu `role` lub `roles`. API weryfikuje tokeny, a ich wystawianie należy do dostawcy
+tożsamości. Udostępniaj trasy moderacji przez HTTPS i przesyłaj token w nagłówku
+`Authorization: Bearer …`. Bez konfiguracji wystawcy i odbiorcy trasy moderacji nie przyjmą tokenów.
+
 ### 2. Testy jednostkowe
 ```bash
 cd ..
