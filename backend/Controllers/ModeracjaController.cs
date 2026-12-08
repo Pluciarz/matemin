@@ -1,12 +1,14 @@
 using MateMin.Backend.Data;
 using MateMin.Backend.Dtos;
 using MateMin.Backend.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace MateMin.Backend.Controllers;
 
 [ApiController]
+[Authorize(Roles = nameof(Moderator))]
 [Route("api/[controller]")]
 public class ModeracjaController : ControllerBase
 {
